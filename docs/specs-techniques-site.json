@@ -1,0 +1,120 @@
+
+Action: view_file({"path":"/app/design_guidelines.json"})
+Observation: [Showing lines 1-116 of 116 total] /app/design_guidelines.json:
+1|{
+2|  "theme": "hybrid",
+3|  "theme_logic": "Dark mode (#0E0E0E) for Studio, Work, Process, Contact. Light Cream mode (#F5F2EC) for Services and product sections. Alternative dark navy (#0E0E2A) can be used to add depth.",
+4|  "colors": {
+5|    "background_charcoal": "#0E0E0E",
+6|    "background_navy": "#0E0E2A",
+7|    "background_cream": "#F5F2EC",
+8|    "accent_cyan": "#00D4E5",
+9|    "accent_magenta": "#C838C1",
+10|    "text_primary_dark_bg": "#FFFFFF",
+11|    "text_primary_light_bg": "#0E0E0E",
+12|    "text_muted": "#888888",
+13|    "border_subtle": "rgba(255,255,255,0.1)"
+14|  },
+15|  "typography": {
+16|    "strategy": "High-contrast pairing of a sharp, massive grotesk with an elegant editorial serif.",
+17|    "headings": {
+18|      "fontFamily": "Clash Display, Cabinet Grotesk, or sans-serif",
+19|      "style": "Large display grotesk, tight tracking, uppercase for impact.",
+20|      "sizes": {
+21|        "h1": "text-5xl md:text-7xl tracking-tighter uppercase leading-none",
+22|        "h2": "text-4xl md:text-5xl tracking-tight uppercase leading-none"
+23|      }
+24|    },
+25|    "editorial_accents": {
+26|      "fontFamily": "Playfair Display, Cormorant Garamond, serif",
+27|      "style": "Italicized, elegant contrast to grotesk, used for small callouts, numbers, and subheadings.",
+28|      "sizes": "text-2xl md:text-3xl italic"
+29|    },
+30|    "body": {
+31|      "fontFamily": "Inter, sans-serif",
+32|      "style": "Clean, highly legible geometric sans, tracking-normal.",
+33|      "sizes": "text-base md:text-lg leading-relaxed"
+34|    }
+35|  },
+36|  "layouts": {
+37|    "general": "Asymmetrical, editorial-driven. Use generous padding (p-12 to p-32) to create breathing room.",
+38|    "home_hero": "Kinetic typographic reveal masked line by line, sitting on top of the fullscreen showreel or deep charcoal.",
+39|    "work_grid": "Tetris/Bento grid. Use grid-cols-1 md:grid-cols-12 with wide gaps (gap-8 to gap-12). Overlap elements slightly for an editorial look. Implement horizontal scroll via GSAP ScrollTrigger if possible.",
+40|    "services_list": "Numbered list (01→04). Full width rows with borders. On hover, the active line expands or reveals an image/video thumbnail.",
+41|    "process": "Manifesto style. Large numbered steps, high typography contrast."
+42|  },
+43|  "motion": {
+44|    "page_transitions": "Curtain effect using Cyan (#00D4E5) and Magenta (#C838C1) intersecting vertically or horizontally.",
+45|    "scroll": "Lenis smooth scroll is MANDATORY. Momentum and weight.",
+46|    "reveals": "GSAP staggered typographic reveals. Text masked line by line.",
+47|    "hover_effects": "Work thumbnails transform (scale up 1.05, slight rotation, image swap) on hover.",
+48|    "cursor": "Custom magnetic cursor using Framer Motion. Snaps to CTAs and interactive elements.",
+49|    "marquee": "Slow, editorial drift for client logos. High spacing (gap-32)."
+50|  },
+51|  "visual_enhancers": {
+52|    "noise": "Subtle grain overlay (fixed, opacity 0.03) on charcoal backgrounds.",
+53|    "borders": "Minimalist 1px borders for structural dividers.",
+54|    "showreel": "Fullscreen video/image background with magnetic 'PLAY' cursor overlay."
+55|  },
+56|  "components": {
+57|    "navigation": "Sticky minimalist nav. Mix of glassmorphism (backdrop-blur-xl bg-charcoal/60) and solid. Brand logo on left, links on right.",
+58|    "footer": "Editorial footer. Massive typography, animated counters (projects/clients/years).",
+59|    "contact_form": "Structured brief form. Clean HTML/Tailwind fields (type, budget, timeline, description). No default browser styles. Focus rings in cyan/magenta."
+60|  },
+61|  "accessibility": {
+62|    "contrast": "Ensure text over charcoal and cream meets 4.5:1 ratio.",
+63|    "reduced_motion": "Respect prefers-reduced-motion for heavy animations.",
+64|    "focus": "Custom focus rings matching brand colors."
+65|  },
+66|  "image_urls": {
+67|    "showreel_placeholder": "https://images.unsplash.com/photo-1710244182004-1c708b3f146d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMDNkJTIwY29sb3JmdWwlMjBhbmltYXRpb258ZW58MHx8fHwxNzg1MTMwMDYxfDA&ixlib=rb-4.1.0&q=85",
+68|    "work_thumbnails": [
+69|      "https://images.unsplash.com/photo-1643255083197-18721220670e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwzfHxjaGFyYWN0ZXIlMjBkZXNpZ24lMjBhbmltYXRpb258ZW58MHx8fHwxNzg1MTMwMDYxfDA&ixlib=rb-4.1.0&q=85",
+70|      "https://images.unsplash.com/photo-1639628735078-ed2f038a193e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxjaGFyYWN0ZXIlMjBkZXNpZ24lMjBhbmltYXRpb258ZW58MHx8fHwxNzg1MTMwMDYxfDA&ixlib=rb-4.1.0&q=85",
+71|      "https://images.unsplash.com/photo-1618172193763-c511deb635ca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMDNkJTIwY29sb3JmdWwlMjBhbmltYXRpb258ZW58MHx8fHwxNzg1MTMwMDYxfDA&ixlib=rb-4.1.0&q=85",
+72|      "https://images.unsplash.com/photo-1622547748225-3fc4abd2cca0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMDNkJTIwY29sb3JmdWwlMjBhbmltYXRpb258ZW58MHx8fHwxNzg1MTMwMDYxfDA&ixlib=rb-4.1.0&q=85"
+73|    ],
+74|    "team": [
+75|      "https://images.unsplash.com/photo-1586732711591-12c04655338f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwyfHxjcmVhdGl2ZSUyMHN0dWRpbyUyMHRlYW18ZW58MHx8fHwxNzg1MTMwMDYxfDA&ixlib=rb-4.1.0&q=85",
+76|      "https://images.unsplash.com/photo-1598201116904-9613ee826e9a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMHN0dWRpbyUyMHRlYW18ZW58MHx8fHwxNzg1MTMwMDYxfDA&ixlib=rb-4.1.0&q=85",
+77|      "https://images.unsplash.com/photo-1742440710453-d5db3a357362?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwzfHxjcmVhdGl2ZSUyMHN0dWRpbyUyMHRlYW18ZW58MHx8fHwxNzg1MTMwMDYxfDA&ixlib=rb-4.1.0&q=85"
+78|    ],
+79|    "client_logos": [
+80|      "https://images.unsplash.com/photo-1749104953185-d171e149ccb5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwyfHxtaW5pbWFsJTIwbG9nbyUyMGJyYW5kfGVufDB8fHx8MTc4NTEzMDA2MXww&ixlib=rb-4.1.0&q=85",
+81|      "https://images.unsplash.com/photo-1674978037981-fef8cbf2b3a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwzfHxtaW5pbWFsJTIwbG9nbyUyMGJyYW5kfGVufDB8fHx8MTc4NTEzMDA2MXww&ixlib=rb-4.1.0&q=85"
+82|    ]
+83|  },
+84|  "libraries": [
+85|    "framer-motion",
+86|    "gsap",
+87|    "@studio-freight/lenis",
+88|    "lucide-react"
+89|  ],
+90|  "instructions_to_main_agent": [
+91|    "Write components in .jsx or .js, NOT .tsx. Provide the guidelines for JS files.",
+92|    "Use framer-motion and gsap for page transitions and complex staggered reveals.",
+93|    "Use Lenis for smooth scrolling on all pages.",
+94|    "Implement a custom magnetic cursor using framer-motion that tracks mouse position and snaps to CTAs.",
+95|    "Do not use generic UI cards from component libraries. Use raw HTML/Tailwind for custom layouts.",
+96|    "Ensure the layout is highly asymmetric in the 'Work' section.",
+97|    "Use 'data-testid' on all interactive elements.",
+98|    "Use Cyan (#00D4E5) and Magenta (#C838C1) sparingly as accent/hover colors and page transition curtains.",
+99|    "No generic centering of layouts. Align text left.",
+100|    "DO NOT use a complete transparent background in headers or overlays over content. Add a subtle blur or dark tint.",
+101|    "Add GENERAL UI UX DESIGN GUIDELINES."
+102|  ],
+103|  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+104|    "Do not converge toward generic 'on distribution' outputs. Avoid the 'AI slop' aesthetic.",
+105|    "Create depth through layered design elements with z-index hierarchy.",
+106|    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+107|    "MUST NOT apply universal transition (e.g., transition: all). Add transitions to specific interactive elements.",
+108|    "MUST NOT center align the app container. Do not add `.App { text-align: center; }`.",
+109|    "Always use modern button styles like pill-shaped, or sharp buttons with interaction animations.",
+110|    "NEVER use AI assistant emoji characters like 🤖🧠💭💡🔮🎯 for icons.",
+111|    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations.",
+112|    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+113|    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations separate good from extraordinary.",
+114|    "Do not use placeholder URLs. Use the provided image_urls."
+115|  ]
+116|}
+[End of file]
