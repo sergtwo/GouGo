@@ -9,11 +9,7 @@ const Footer = () => (
     {/* Decorative gradient line */}
     <div className="divider-gradient" />
 
-    {/* Decorative blobs */}
-    <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10 pointer-events-none"
-      style={{ background: "radial-gradient(circle, #00D9E8 0%, transparent 70%)" }} />
-    <div className="absolute bottom-0 left-20 w-64 h-64 rounded-full opacity-10 pointer-events-none"
-      style={{ background: "radial-gradient(circle, #D900C8 0%, transparent 70%)" }} />
+
 
     {/* ── Stats ── */}
     <div className="px-6 md:px-12 pt-20 pb-16 grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-white/10 relative">
@@ -34,15 +30,18 @@ const Footer = () => (
     {/* ── CTA Block ── */}
     <div className="px-6 md:px-12 py-20 flex flex-col md:flex-row md:items-end justify-between gap-12 relative">
       <FadeUp>
-        <p className="gradient-text font-display font-semibold text-lg mb-4">Un projet en tête ?</p>
+        <p className="text-cyan font-display font-semibold text-lg mb-4 tracking-widest uppercase">Un projet en tête ?</p>
         <Magnetic>
           <Link
             to="/contact"
             data-testid="footer-cta-contact"
-            className="font-display font-bold text-white leading-none link-line"
+            className="font-display font-extrabold text-white leading-none inline-block group relative"
             style={{ fontSize: "clamp(28px, 5.5vw, 76px)", letterSpacing: "-0.02em" }}
           >
-            Donner vie à votre histoire →
+            <span className="relative z-10 group-hover:text-cyan transition-colors duration-300">
+              Donner vie à votre histoire <span className="inline-block group-hover:translate-x-3 transition-transform duration-300">→</span>
+            </span>
+            <span className="absolute left-0 bottom-0 w-0 h-[3px] bg-cyan group-hover:w-full transition-all duration-500 rounded-full" />
           </Link>
         </Magnetic>
       </FadeUp>
@@ -57,6 +56,7 @@ const Footer = () => (
             { to: "/services", label: "Services" },
             { to: "/formats", label: "Formats" },
             { to: "/process", label: "Process" },
+            { to: "/faq", label: "FAQ" },
           ].map((l) => (
             <Link key={l.to} to={l.to} className="link-line hover:text-white transition-colors duration-300 w-fit text-white/50">
               {l.label}

@@ -5,7 +5,6 @@ import "./App.css";
 
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
-import Cursor from "./components/Cursor";
 import PageWrap from "./components/PageWrap";
 
 import Home from "./pages/Home";
@@ -15,6 +14,7 @@ import Services from "./pages/Services";
 import Formats from "./pages/Formats";
 import Process from "./pages/Process";
 import Contact from "./pages/Contact";
+import FAQ from "./pages/FAQ";
 
 // ── Scroll to top on route change ──
 const ScrollToTop = () => {
@@ -42,6 +42,7 @@ const AnimatedRoutes = () => {
         <Route path="/formats" element={<PageWrap><Formats /></PageWrap>} />
         <Route path="/process" element={<PageWrap><Process /></PageWrap>} />
         <Route path="/contact" element={<PageWrap><Contact /></PageWrap>} />
+        <Route path="/faq" element={<PageWrap><FAQ /></PageWrap>} />
         {/* 404 */}
         <Route path="*" element={
           <PageWrap>
@@ -66,9 +67,6 @@ function App() {
   return (
     <BrowserRouter>
       <div className="App">
-        {/* Custom cursor — desktop only */}
-        <Cursor />
-
         {/* Navigation */}
         <Nav />
 

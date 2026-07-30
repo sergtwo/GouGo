@@ -9,17 +9,19 @@ const Services = () => {
   const [active, setActive] = useState(null);
 
   return (
-    <div className="bg-[#ffcc00] grain min-h-screen">
+    <div className="bg-white grain min-h-screen">
       {/* ── HERO ── */}
-      <section className="px-6 md:px-12 pt-40 pb-20 border-b border-white/[0.06]">
-        <LineReveal>
-          <h1
-            className="font-display font-extrabold uppercase text-white leading-none tracking-tighter"
-            style={{ fontSize: "clamp(64px, 14vw, 200px)" }}
-          >
-            Services
-          </h1>
-        </LineReveal>
+      <section className="px-6 md:px-12 pt-40 pb-20 border-b border-navy/15">
+        <h1
+          className="font-display font-black leading-[0.85] tracking-tighter uppercase"
+          style={{
+            fontSize: "clamp(80px, 17vw, 240px)",
+            color: "transparent",
+            WebkitTextStroke: "4px #17164D",
+          }}
+        >
+          Services
+        </h1>
         <FadeUp delay={0.3} className="mt-8 md:mt-12 max-w-2xl">
           <p className="font-body text-navy font-semibold text-lg md:text-xl leading-relaxed">
             Du concept à la livraison, une approche créative et flexible centrée sur 
@@ -27,28 +29,28 @@ const Services = () => {
           </p>
         </FadeUp>
       </section>
-
+ 
       {/* ── ACCORDION LIST ── */}
       <section className="px-6 md:px-12 py-4">
         {SERVICES.map((s, i) => (
-          <div key={s.slug} className="border-b border-white/[0.07]">
+          <div key={s.slug} className="border-b border-navy/15">
             <button
               onClick={() => setActive(active === s.slug ? null : s.slug)}
               data-testid={`service-toggle-${s.slug}`}
               className="group w-full text-left py-8 md:py-10 flex items-start md:items-center justify-between gap-4"
             >
               <div className="flex items-start md:items-center gap-5 md:gap-10 flex-1">
-                <span className="font-serif italic text-white/25 text-base shrink-0 mt-1 md:mt-0">
+                <span className="font-serif italic text-navy/40 text-base shrink-0 mt-1 md:mt-0">
                   {s.num}
                 </span>
                 <div>
                   <span
-                    className="font-display font-bold uppercase text-white leading-tight tracking-tight group-hover:text-gg-cyan transition-colors duration-300"
+                    className="font-display font-bold uppercase text-navy leading-tight tracking-tight group-hover:opacity-60 transition-opacity duration-500"
                     style={{ fontSize: "clamp(22px, 4vw, 54px)" }}
                   >
                     {s.title}
                   </span>
-                  <p className="font-serif italic text-white/35 text-base mt-1 hidden md:block">
+                  <p className="font-serif italic text-navy/60 text-base mt-1 hidden md:block">
                     {s.accent}
                   </p>
                 </div>
@@ -56,12 +58,12 @@ const Services = () => {
               <motion.span
                 animate={{ rotate: active === s.slug ? 45 : 0 }}
                 transition={{ duration: 0.3 }}
-                className="text-white/40 text-3xl shrink-0 mt-1 md:mt-0 group-hover:text-gg-cyan"
+                className="text-navy/55 text-3xl shrink-0 mt-1 md:mt-0 group-hover:text-navy/30 transition-colors duration-500"
               >
                 +
               </motion.span>
             </button>
-
+ 
             <AnimatePresence initial={false}>
               {active === s.slug && (
                 <motion.div
@@ -86,7 +88,7 @@ const Services = () => {
                         <ul className="flex flex-col gap-2">
                           {s.deliverables.map((d) => (
                             <li key={d} className="flex items-start gap-3 text-navy font-body text-base">
-                              <span className="text-gg-magenta mt-1 text-xs shrink-0">—</span>
+                              <span className="text-magenta mt-1 text-xs shrink-0">—</span>
                               {d}
                             </li>
                           ))}
@@ -102,10 +104,10 @@ const Services = () => {
                         </Link>
                       </Magnetic>
                     </div>
-
+ 
                     {/* Image */}
                     <div className="md:col-span-7">
-                      <div className="aspect-[16/10] overflow-hidden rounded-sm">
+                      <div className="aspect-[16/10] overflow-hidden rounded-xl border border-navy/10 shadow-navy-soft">
                         <img
                           src={s.image}
                           alt={s.title}
@@ -122,11 +124,9 @@ const Services = () => {
       </section>
 
       {/* ── BOTTOM CTA ── */}
-      <section className="px-6 md:px-12 py-28 md:py-40 border-t border-navy/15 bg-[#ffcc00] mt-16 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(circle at 70% 50%, rgba(219,0,200,0.08) 0%, transparent 70%)" }} />
+      <section className="px-6 md:px-12 py-28 md:py-40 border-t border-navy/15 bg-off-white/60 mt-16 relative overflow-hidden">
         <FadeUp>
-          <p className="gradient-text font-display font-extrabold text-2xl uppercase tracking-widest mb-4">Prêt à créer ?</p>
+          <p className="font-display font-extrabold text-navy/70 text-2xl uppercase tracking-widest mb-4">Prêt à créer ?</p>
         </FadeUp>
         <LineReveal>
           <p

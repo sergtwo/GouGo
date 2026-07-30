@@ -4,19 +4,21 @@ import Magnetic from "../components/Magnetic";
 import { TEAM, VALUES } from "../lib/data";
 
 const Studio = () => (
-  <div className="bg-[#ffcc00] grain min-h-screen">
+  <div className="bg-white grain min-h-screen">
     {/* ── HERO ── */}
     <section className="px-6 md:px-12 pt-40 pb-24 border-b border-navy/15">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
         <div className="md:col-span-8">
-          <LineReveal>
-            <h1
-              className="font-display font-extrabold uppercase text-navy leading-none tracking-tighter"
-              style={{ fontSize: "clamp(64px, 14vw, 200px)" }}
-            >
-              Studio
-            </h1>
-          </LineReveal>
+          <h1
+            className="font-display font-black leading-[0.85] tracking-tighter uppercase"
+            style={{
+              fontSize: "clamp(80px, 17vw, 240px)",
+              color: "transparent",
+              WebkitTextStroke: "4px #17164D",
+            }}
+          >
+            Studio
+          </h1>
         </div>
         <div className="md:col-span-4 flex flex-col justify-end pb-3">
           <FadeUp delay={0.3}>
@@ -51,6 +53,7 @@ const Studio = () => (
           <LineReveal delay={0.1}>
             <p
               className="font-display font-extrabold uppercase leading-[1.08] tracking-tight text-navy/60"
+              style={{ fontSize: "clamp(24px, 4.5vw, 64px)" }}
             >
               et accompagne marques & créateurs
             </p>
@@ -78,16 +81,16 @@ const Studio = () => (
     {/* ── VALUES ── */}
     <section className="px-6 md:px-12 py-24 md:py-36 border-b border-navy/15">
       <FadeUp className="mb-16">
-        <p className="gradient-text font-display font-extrabold text-2xl uppercase tracking-widest">Nos valeurs</p>
+        <p className="font-display font-extrabold text-navy text-2xl uppercase tracking-widest">Nos valeurs</p>
       </FadeUp>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {VALUES.map((v, i) => (
-          <FadeUp key={v.num} delay={i * 0.08} className="bg-off-white/40 border border-navy/15 rounded-2xl p-8 md:p-12 hover:bg-[#ffcc00] transition-colors duration-500 group">
+          <FadeUp key={v.num} delay={i * 0.08} className="bg-off-white/60 border border-navy/15 rounded-2xl p-8 md:p-12 hover:border-navy transition-all duration-500 group">
             <div className="flex items-start gap-5 mb-5">
               <span className="font-display font-bold text-navy/40 text-3xl">{v.num}</span>
               <h3
-                className="font-display font-bold uppercase text-navy tracking-tight leading-tight group-hover:gradient-text transition-all duration-300"
+                className="font-display font-bold uppercase text-navy tracking-tight leading-tight group-hover:text-navy/70 transition-opacity duration-500"
                 style={{ fontSize: "clamp(20px, 2.5vw, 32px)" }}
               >
                 {v.title}
@@ -103,28 +106,25 @@ const Studio = () => (
 
     {/* ── TEAM ── */}
     <section className="px-6 md:px-12 py-24 md:py-36 bg-navy border-b border-navy/15 relative overflow-hidden rounded-2xl mx-6 md:mx-12 my-12">
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10 pointer-events-none"
-        style={{ background: "radial-gradient(circle, #00D9E8 0%, transparent 70%)" }} />
       <FadeUp className="mb-16">
-        <p className="gradient-text font-display font-extrabold text-2xl uppercase tracking-widest">L'équipe</p>
+        <p className="font-display font-extrabold text-[#FFC800] text-2xl uppercase tracking-widest">L'équipe</p>
       </FadeUp>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 relative z-10">
         {TEAM.map((member, i) => (
           <FadeUp key={member.name} delay={i * 0.12}>
             <div className="group">
-              <div className="aspect-[3/4] overflow-hidden rounded-xl mb-5 bg-[#ffcc00]/10">
+              <div className="aspect-[3/4] overflow-hidden rounded-xl mb-5 bg-[#FFC800]/10">
                 <img
                   src={member.image}
                   alt={member.name}
                   className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  data-cursor="view"
                 />
               </div>
               <h3 className="font-display font-bold text-white text-2xl tracking-tight mb-1">
                 {member.name}
               </h3>
-              <p className="gradient-text font-body text-sm font-semibold">{member.role}</p>
+              <p className="font-body text-[#FFC800] text-sm font-semibold">{member.role}</p>
             </div>
           </FadeUp>
         ))}

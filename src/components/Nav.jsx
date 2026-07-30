@@ -9,12 +9,14 @@ const LINKS = [
   { to: "/services", label: "Services" },
   { to: "/formats",  label: "Formats" },
   { to: "/process",  label: "Process" },
+  { to: "/faq",      label: "FAQ" },
 ];
 
 const Nav = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const [lang, setLang] = useState("FR");
 
   useEffect(() => { setOpen(false); }, [location]);
   useEffect(() => {
@@ -32,9 +34,9 @@ const Nav = () => {
       <header className="fixed top-0 left-0 right-0 z-[70]" data-testid="nav-header">
         <motion.div
           animate={{
-            backgroundColor: scrolled ? "rgba(255, 204, 0, 0.92)" : "rgba(255, 204, 0, 0)",
+            backgroundColor: scrolled ? "rgba(255, 255, 255, 0.15)" : "rgba(255, 255, 255, 0)",
             backdropFilter: scrolled ? "blur(20px)" : "blur(0px)",
-            borderBottom: scrolled ? "1px solid #e6b800" : "1px solid transparent",
+            borderBottom: scrolled ? "1px solid rgba(255, 255, 255, 0.1)" : "1px solid transparent",
           }}
           transition={{ duration: 0.35 }}
         >
@@ -62,13 +64,35 @@ const Nav = () => {
                   data-testid={`nav-link-${l.label.toLowerCase()}`}
                   className={({ isActive }) =>
                     `link-line text-[12px] tracking-wide font-display font-medium transition-colors duration-300 ${
-                      isActive ? "text-navy" : "text-muted hover:text-navy"
+                      isActive ? "active font-bold" : ""
+                    } ${
+                      location.pathname === "/" && !scrolled
+                        ? (isActive ? "text-white font-bold" : "text-white/70 hover:text-white")
+                        : (isActive ? "text-navy font-bold" : "text-navy/70 hover:text-navy")
                     }`
                   }
                 >
                   {l.label}
                 </NavLink>
               ))}
+              <div className="flex bg-navy/5 p-0.5 rounded-full border border-navy/10">
+                <button
+                  onClick={() => setLang("FR")}
+                  className={`px-3 py-1 rounded-full text-[9px] uppercase tracking-widest font-display font-bold transition-all duration-300 ${
+                    lang === "FR" ? "bg-navy text-white shadow-sm" : "text-navy/60 hover:text-navy"
+                  }`}
+                >
+                  FR
+                </button>
+                <button
+                  onClick={() => setLang("ENG")}
+                  className={`px-3 py-1 rounded-full text-[9px] uppercase tracking-widest font-display font-bold transition-all duration-300 ${
+                    lang === "ENG" ? "bg-navy text-white shadow-sm" : "text-navy/60 hover:text-navy"
+                  }`}
+                >
+                  ENG
+                </button>
+              </div>
               <Magnetic>
                 <Link
                   to="/contact"
@@ -109,9 +133,7 @@ const Nav = () => {
             {/* Gradient top bar */}
             <div className="absolute top-0 left-0 w-full h-1 gradient-bg" />
 
-            {/* Decorative background blobs */}
-            <div className="absolute top-20 right-0 w-64 h-64 rounded-full shape-circle-cyan opacity-40 pointer-events-none" />
-            <div className="absolute bottom-20 left-0 w-48 h-48 rounded-full shape-circle-magenta opacity-30 pointer-events-none" />
+
 
             <nav className="flex flex-col gap-1 relative">
               {[...LINKS, { to: "/contact", label: "Contact" }].map((l, i) => (
@@ -127,7 +149,7 @@ const Nav = () => {
                     className="group flex items-center justify-between py-4 border-b border-light-gray"
                     data-testid={`mobile-nav-${l.label.toLowerCase()}`}
                   >
-                    <span className="font-display font-bold text-navy text-3xl tracking-tight group-hover:gradient-text transition-all duration-300">
+                    <span className="font-display font-bold text-navy text-3xl tracking-tight group-hover:opacity-60 transition-opacity duration-300">
                       {l.label}
                     </span>
                     <span className="text-muted group-hover:text-navy text-xl transition-colors">→</span>
